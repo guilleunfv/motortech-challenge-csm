@@ -1,0 +1,2516 @@
+{
+  "cells": [
+    {
+      "source": {
+        "magnet": "portButton",
+        "id": "1a7f3254-924f-423b-813e-37238aa41bf8",
+        "port": "aebafc85-e635-4e49-b490-9393accb9723"
+      },
+      "attrs": {},
+      "z": -1,
+      "cellId": "9D4sy3NlGK3JG39TwKyB",
+      "type": "app.Link",
+      "target": {
+        "magnet": "portBody",
+        "port": "msg1-in",
+        "id": "msg1-0000-mtech-0000-000000000005"
+      },
+      "version": "1",
+      "id": "lnk-http1-msg1",
+      "labels": [
+        {
+          "position": {
+            "distance": 0.25
+          },
+          "attrs": {
+            "jump": {
+              "data": {
+                "buttonChecked": false,
+                "repetitions": 0
+              }
+            },
+            "labelText": {
+              "text": ""
+            }
+          }
+        }
+      ]
+    },
+    {
+      "cellId": "A60moK0ZwP35wnH7JB9B",
+      "version": "1",
+      "z": 13,
+      "attrs": {
+        "http": {
+          "optionalFields": {
+            "url": {
+              "content": "",
+              "values": [],
+              "replaced": "https://script.google.com/macros/s/AKfycbxhqbYTXST2DwPvpJt9X13TwmBFarSD6VgQDqB_GOkZ_tUr-tGS1-3vBZRpTtJfLNpZ/exec"
+            },
+            "body": {
+              "content": "{\"action\":\"create\",\"token\":\"{{flow_field.crm_token}}\",\"data\":{\"Nombre\":\"{{client.name}}\",\"Apellido\":\"{{client.last_name}}\",\"Correo\":\"{{client.email}}\",\"Teléfono\":\"{{client.phone}}\",\"Marca\":\"{{client.custom_marca_de_interes}}\",\"Modelo de interés\":\"{{client.custom_modelo_de_interes}}\",\"Tiempo estimado de compra\":\"{{client.custom_tiempo_de_compra}}\"}}\n",
+              "values": [],
+              "replaced": ""
+            }
+          },
+          "authConfig": {
+            "type": "NONE",
+            "enabled": false
+          },
+          "data": {
+            "method": "POST",
+            "headers": [],
+            "responseConditions": [
+              {
+                "type": "success",
+                "isValid": true,
+                "range": "200-299",
+                "hasRangeError": false,
+                "id": "success"
+              },
+              {
+                "id": "failure",
+                "range": "400-599",
+                "hasRangeError": false,
+                "isValid": true,
+                "type": "failure"
+              }
+            ],
+            "url": "https://script.google.com/macros/s/AKfycbxhqbYTXST2DwPvpJt9X13TwmBFarSD6VgQDqB_GOkZ_tUr-tGS1-3vBZRpTtJfLNpZ/exec",
+            "body": {
+              "data": {
+                "Apellido": "{{client.last_name}}",
+                "Correo": "{{client.email}}",
+                "Marca": "{{client.custom_marca_de_interes}}",
+                "Teléfono": "{{client.phone}}",
+                "Tiempo estimado de compra": "{{client.custom_tiempo_de_compra}}",
+                "Nombre": "{{client.name}}",
+                "Modelo de interés": "{{client.custom_modelo_de_interes}}"
+              },
+              "action": "create",
+              "token": "{{flow_field.crm_token}}"
+            }
+          }
+        },
+        "alternativeLabel": {
+          "text": "POST CRM Crear Contacto"
+        },
+        "config": {
+          "body": true,
+          "handleResponse": true
+        },
+        "label": {
+          "text": "Petición HTTP #3"
+        }
+      },
+      "position": {
+        "x": -200,
+        "y": 820
+      },
+      "wasOpened": false,
+      "type": "app.HttpV2",
+      "id": "http3-uuid-2222-2222-222222222222",
+      "size": {
+        "height": 72,
+        "width": 72
+      },
+      "ports": {
+        "items": [
+          {
+            "group": "in",
+            "id": "http3-in-port-2222-222222222222"
+          },
+          {
+            "attrs": {
+              "portLabel": {
+                "x": 0,
+                "fill": "#52525C",
+                "fontWeight": 500,
+                "text": "Éxito",
+                "textAnchor": "middle"
+              },
+              "centerHalfLinePort": {
+                "stroke": "#52525C",
+                "strokeWidth": 1.25
+              },
+              "portBody": {
+                "strokeWidth": 1,
+                "ry": 14,
+                "rx": 14,
+                "stroke": "#D8E1EB",
+                "fill": "#F4F7FA"
+              },
+              "portRemoveButton": {
+                "display": "none"
+              }
+            },
+            "group": "default",
+            "id": "http3-ok-port-2222-222222222222",
+            "args": {
+              "y": 180,
+              "x": -95
+            },
+            "category": "success"
+          },
+          {
+            "attrs": {
+              "portRemoveButton": {
+                "display": "none"
+              },
+              "centerHalfLinePort": {
+                "stroke": "#52525C",
+                "strokeWidth": 1.25
+              },
+              "portLabel": {
+                "x": 0,
+                "fill": "#52525C",
+                "textAnchor": "middle",
+                "text": "Error",
+                "fontWeight": 500
+              },
+              "portBody": {
+                "stroke": "#D8E1EB",
+                "ry": 14,
+                "rx": 14,
+                "strokeWidth": 1,
+                "fill": "#F4F7FA"
+              }
+            },
+            "id": "http3-er-port-2222-222222222222",
+            "group": "default",
+            "category": "failure",
+            "args": {
+              "x": 175,
+              "y": 180
+            }
+          }
+        ]
+      }
+    },
+    {
+      "position": {
+        "x": -324,
+        "y": 1478.999984741211
+      },
+      "attrs": {
+        "label": {
+          "text": "Fin de flujo #2"
+        }
+      },
+      "cellId": "As256lmd821nD3yNChou",
+      "z": 15,
+      "type": "app.FlowchartEnd",
+      "id": "fa9c0456-3508-4d1e-80a0-03db9d172c09",
+      "wasOpened": false,
+      "size": {
+        "width": 48,
+        "height": 48
+      },
+      "ports": {
+        "items": [
+          {
+            "group": "in",
+            "id": "eb52c9ea-2cfe-47cb-b40b-9be9818ea505"
+          }
+        ]
+      }
+    },
+    {
+      "size": {
+        "width": 400,
+        "height": 220.99998474121094
+      },
+      "position": {
+        "x": -488,
+        "y": 1088
+      },
+      "version": "1",
+      "cellId": "BglhsLu05llPQUeiX4g7",
+      "attrs": {
+        "label": {
+          "text": "Mensaje #2"
+        },
+        "selectedOption": {
+          "selected": {
+            "keyword": "interactive_text"
+          }
+        },
+        "data": {
+          "info": {
+            "buttonsChecked": false,
+            "isGeolocationChecked": false,
+            "text": "✅ ¡Tus datos han sido registrados exitosamente!\n\nUn asesor de MotorTech Toyota te contactará pronto para coordinar tu cotización. ¡Gracias por tu interés en Toyota!",
+            "isAddressChecked": true,
+            "location": {
+              "longitude": null,
+              "name": "",
+              "latitude": null,
+              "address": ""
+            },
+            "platform": "whatsapp",
+            "imgCheck": false,
+            "buttonsCheck": false,
+            "type": "interactive_text",
+            "replacedText": "",
+            "file": ""
+          }
+        },
+        "description": {
+          "text": "✅ ¡Tus datos han sido registrados exitosamente!\n\nUn asesor de MotorTech Toyota te contactará pronto para coordinar tu cotización. ¡Gracias por tu interés en Toyota!",
+          "replacedText": "✅ ¡Tus datos han sido registrados exitosamente!\n\nUn asesor de MotorTech Toyota te contactará pronto para coordinar tu cotización. ¡Gracias por tu interés en Toyota!",
+          "values": []
+        },
+        "alternativeLabel": {
+          "text": "Confirmación Registro Ventas"
+        }
+      },
+      "z": 9,
+      "wasOpened": false,
+      "messageChanged": false,
+      "type": "app.Message",
+      "id": "msg2-0000-mtech-0000-000000000009",
+      "ports": {
+        "items": [
+          {
+            "group": "in",
+            "id": "msg2-in"
+          },
+          {
+            "group": "out",
+            "args": {
+              "x": 190,
+              "y": 220.99998474121094
+            },
+            "id": "msg2-out"
+          }
+        ]
+      },
+      "order": 8
+    },
+    {
+      "order": 1,
+      "wasOpened": true,
+      "ports": {
+        "items": [
+          {
+            "id": "s1-in",
+            "group": "in"
+          },
+          {
+            "group": "out",
+            "attrs": {
+              "data": {
+                "intentPrompt": "El cliente quiere comprar un vehículo Toyota, conocer modelos, precios, características técnicas, hacer una cotización o solicitar un test drive.",
+                "intentValue": "ventas"
+              },
+              "centerHalfLinePort": {
+                "stroke": "#52525C",
+                "strokeWidth": 1.25
+              },
+              "portBody": {
+                "strokeWidth": 1,
+                "fill": "#F4F7FA",
+                "stroke": "rgba(209, 215, 245, 0.6)",
+                "rx": 14,
+                "ry": 14
+              },
+              "portLabel": {
+                "text": "Intención: ventas",
+                "fontWeight": 500,
+                "fill": "#52525C"
+              }
+            },
+            "id": "s1-ventas",
+            "args": {
+              "x": -365,
+              "y": 180
+            },
+            "category": "message_body"
+          },
+          {
+            "attrs": {
+              "data": {
+                "intentPrompt": "El cliente tiene un vehículo Toyota y necesita: mantenimiento, reparación, revisión técnica, agendar cita en taller, o reportar un problema mecánico con su auto.",
+                "intentValue": "posventa"
+              },
+              "portLabel": {
+                "text": "Intención: posventa",
+                "fill": "#52525C",
+                "fontWeight": 500
+              },
+              "portBody": {
+                "rx": 14,
+                "ry": 14,
+                "fill": "#F4F7FA",
+                "stroke": "rgba(209, 215, 245, 0.6)",
+                "strokeWidth": 1
+              },
+              "centerHalfLinePort": {
+                "strokeWidth": 1.25,
+                "stroke": "#52525C"
+              }
+            },
+            "args": {
+              "y": 180,
+              "x": -95
+            },
+            "group": "out",
+            "id": "s1-posventa",
+            "category": "message_body"
+          },
+          {
+            "group": "default",
+            "id": "s1-error",
+            "category": "other",
+            "attrs": {
+              "portBody": {
+                "strokeWidth": 1,
+                "fill": "#FFF4EE",
+                "stroke": "rgba(209, 215, 245, 0.6)",
+                "rx": 14,
+                "ry": 14
+              },
+              "portLabel": {
+                "text": "Error de contexto",
+                "x": 0,
+                "fill": "#52525C",
+                "fontWeight": 500,
+                "textAnchor": "middle"
+              },
+              "portRemoveButton": {
+                "display": "none"
+              },
+              "centerHalfLinePort": {
+                "stroke": "#52525C",
+                "strokeWidth": 1.25
+              }
+            },
+            "args": {
+              "x": 175,
+              "y": 180
+            }
+          },
+          {
+            "args": {
+              "y": 180,
+              "x": 445
+            },
+            "id": "s1-timeout",
+            "attrs": {
+              "portRemoveButton": {
+                "display": "none"
+              },
+              "portBody": {
+                "stroke": "rgba(209, 215, 245, 0.6)",
+                "fill": "#EFF5FF",
+                "ry": 14,
+                "rx": 14,
+                "strokeWidth": 1
+              },
+              "data": {
+                "finalTime": 30,
+                "period": {
+                  "label": "minutos",
+                  "time": 30
+                }
+              },
+              "portLabel": {
+                "fill": "#52525C",
+                "x": 0,
+                "textAnchor": "middle",
+                "text": "Sin respuesta 30 minutos",
+                "fontWeight": 500
+              },
+              "centerHalfLinePort": {
+                "strokeWidth": 1.25,
+                "stroke": "#52525C"
+              }
+            },
+            "category": "no_answer",
+            "group": "default"
+          }
+        ]
+      },
+      "position": {
+        "y": -72,
+        "x": 496
+      },
+      "type": "app.Smarton",
+      "id": "s1-00000-mtech-0000-000000000002",
+      "cellId": "DWLTZt4e1nc2KYhrKdts",
+      "attrs": {
+        "buttons": {
+          "current": []
+        },
+        "label": {
+          "text": "Smarton #1"
+        },
+        "alternativeLabel": {
+          "text": "Clasificador MotorTech"
+        },
+        "data": {
+          "genericModeCfg": {
+            "useCase": {
+              "label": "Prompt genérico",
+              "description": "Asistente virtual para atención al cliente que responde consultas frecuentes sobre productos y servicios.",
+              "keyword": "generic",
+              "id": "UY4WkQNb9TNcvkneTJTO"
+            },
+            "topKActive": false,
+            "modelAI": {
+              "name": "Gemini 3.1 Flash Lite",
+              "provider": "Gemini",
+              "id": "gemini31Lite"
+            },
+            "topK": 4,
+            "description": "Clasificador de intención inicial. Detecta si el cliente quiere información de ventas de vehículos Toyota o requiere servicios de taller posventa.",
+            "promptValue": {
+              "values": [],
+              "body": "Eres un clasificador de intenciones para MotorTech – Toyota Colombia.\n\nTu ÚNICA función es identificar si el cliente necesita:\n- VENTAS: comprar un vehículo, conocer precios, modelos, test drive, cotización\n- POSVENTA: mantenimiento, reparación, taller, problema con su vehículo actual\n\nSaluda cordialmente al cliente y responde brevemente mientras identificas la intención.\n\nSi el mensaje es ambiguo, pregunta: '¿Estás buscando información sobre nuestros vehículos o necesitas servicio para tu auto actual?'\n\nCuando identifiques la intención, activa la rama correspondiente."
+            }
+          },
+          "type": "generic",
+          "commonCfg": {
+            "retries": 3,
+            "interactiveMessages": [
+              {
+                "instructions": "",
+                "enabled": false,
+                "type": "asset"
+              },
+              {
+                "instructions": "",
+                "enabled": false,
+                "type": "textQuickReplies"
+              },
+              {
+                "enabled": false,
+                "type": "carousel",
+                "instructions": ""
+              }
+            ],
+            "fieldOptions": [],
+            "stages": []
+          }
+        }
+      },
+      "version": "1",
+      "z": 2,
+      "size": {
+        "width": 72,
+        "height": 72
+      }
+    },
+    {
+      "z": -1,
+      "type": "app.Link",
+      "target": {
+        "port": "s1-in",
+        "magnet": "portBody",
+        "id": "s1-00000-mtech-0000-000000000002"
+      },
+      "source": {
+        "id": "bot-001-mtech-0000-000000000001",
+        "magnet": "portButton",
+        "port": "bot-out"
+      },
+      "id": "lnk-bot-s1",
+      "cellId": "I17sYal3iMKEWUVqrTNM",
+      "order": 20,
+      "version": "1",
+      "labels": [
+        {
+          "attrs": {
+            "labelText": {
+              "text": ""
+            },
+            "jump": {
+              "data": {
+                "repetitions": 0,
+                "buttonChecked": false
+              }
+            }
+          },
+          "position": {
+            "distance": 0.25
+          }
+        }
+      ],
+      "attrs": {}
+    },
+    {
+      "wasOpened": false,
+      "attrs": {
+        "label": {
+          "text": "Fin de flujo #6"
+        }
+      },
+      "type": "app.FlowchartEnd",
+      "cellId": "IdI09wYiBuehKfXnH0DM",
+      "size": {
+        "width": 48,
+        "height": 48
+      },
+      "z": 19,
+      "ports": {
+        "items": [
+          {
+            "group": "in",
+            "id": "1e293347-5c93-49d2-9412-ff00b9430e2e"
+          }
+        ]
+      },
+      "position": {
+        "x": 96,
+        "y": 616
+      },
+      "id": "a68b47b8-90ba-477c-bff4-ff95b10ec65e"
+    },
+    {
+      "wasOpened": false,
+      "attrs": {
+        "label": {
+          "text": "Fin de flujo #3"
+        }
+      },
+      "cellId": "LFqugdQmkH7spHDGfk1i",
+      "id": "7ca05851-d947-4f32-9b59-f3b189bad8cd",
+      "type": "app.FlowchartEnd",
+      "z": 16,
+      "position": {
+        "y": 638.9999847412109,
+        "x": 1604
+      },
+      "size": {
+        "height": 48,
+        "width": 48
+      },
+      "ports": {
+        "items": [
+          {
+            "id": "43606a2a-9ff5-4c00-9da6-367b7853a174",
+            "group": "in"
+          }
+        ]
+      }
+    },
+    {
+      "z": 3,
+      "version": "1",
+      "wasOpened": false,
+      "order": 2,
+      "cellId": "NMRFyTSmfzRYZHzA6GDz",
+      "ports": {
+        "items": [
+          {
+            "id": "s2-in",
+            "group": "in"
+          },
+          {
+            "attrs": {
+              "data": {
+                "intentPrompt": "El asistente recopiló exitosamente los 4 datos: nombre completo, placa del vehículo, motivo de la visita y fecha/hora deseada. El cliente confirmó todos sus datos.",
+                "intentValue": "cita_agendada"
+              },
+              "portLabel": {
+                "fill": "#52525C",
+                "fontWeight": 500,
+                "text": "Intención: cita_agendada"
+              },
+              "centerHalfLinePort": {
+                "strokeWidth": 1.25,
+                "stroke": "#52525C"
+              },
+              "portBody": {
+                "stroke": "rgba(209, 215, 245, 0.6)",
+                "strokeWidth": 1,
+                "rx": 14,
+                "fill": "#F4F7FA",
+                "ry": 14
+              }
+            },
+            "args": {
+              "x": -230,
+              "y": 180
+            },
+            "category": "message_body",
+            "group": "out",
+            "id": "s2-cita"
+          },
+          {
+            "group": "default",
+            "args": {
+              "x": 40,
+              "y": 180
+            },
+            "attrs": {
+              "portLabel": {
+                "fontWeight": 500,
+                "fill": "#52525C",
+                "textAnchor": "middle",
+                "x": 0,
+                "text": "Error de contexto"
+              },
+              "portBody": {
+                "rx": 14,
+                "ry": 14,
+                "strokeWidth": 1,
+                "stroke": "rgba(209, 215, 245, 0.6)",
+                "fill": "#FFF4EE"
+              },
+              "centerHalfLinePort": {
+                "strokeWidth": 1.25,
+                "stroke": "#52525C"
+              },
+              "portRemoveButton": {
+                "display": "none"
+              }
+            },
+            "category": "other",
+            "id": "s2-error"
+          },
+          {
+            "group": "default",
+            "id": "s2-timeout",
+            "attrs": {
+              "portLabel": {
+                "text": "Sin respuesta 30 minutos",
+                "textAnchor": "middle",
+                "fill": "#52525C",
+                "x": 0,
+                "fontWeight": 500
+              },
+              "portBody": {
+                "fill": "#EFF5FF",
+                "stroke": "rgba(209, 215, 245, 0.6)",
+                "ry": 14,
+                "rx": 14,
+                "strokeWidth": 1
+              },
+              "data": {
+                "finalTime": 30,
+                "period": {
+                  "time": 30,
+                  "label": "minutos"
+                }
+              },
+              "portRemoveButton": {
+                "display": "none"
+              },
+              "centerHalfLinePort": {
+                "strokeWidth": 1.25,
+                "stroke": "#52525C"
+              }
+            },
+            "category": "no_answer",
+            "args": {
+              "y": 180,
+              "x": 310
+            }
+          }
+        ]
+      },
+      "type": "app.Smarton",
+      "attrs": {
+        "data": {
+          "type": "generic",
+          "genericModeCfg": {
+            "promptValue": {
+              "values": [],
+              "body": "Eres el asistente de taller de MotorTech – Toyota Colombia.\n\nTu misión es agendar citas de servicio técnico. Recopila los siguientes datos uno a uno de forma conversacional:\n1. Nombre completo del cliente\n2. Placa del vehículo\n3. Motivo de la visita (mantenimiento, falla, revisión, etc.)\n4. Fecha y hora preferida para la cita\n\nNo avances al siguiente dato hasta confirmar el anterior.\nSé amable y profesional.\n\nCuando tengas los 4 datos, confirma con un resumen:\n'Perfecto [Nombre], tu cita queda registrada para [fecha]. Motivo: [motivo]. Vehículo placa [placa]. ¡Te esperamos en MotorTech!'\n\nCuando hayas confirmado todos los datos, activa la intención de salida 'cita_agendada'."
+            },
+            "topK": 4,
+            "useCase": {
+              "keyword": "generic",
+              "description": "Asistente virtual para atención al cliente que responde consultas frecuentes sobre productos y servicios.",
+              "label": "Prompt genérico",
+              "id": "UY4WkQNb9TNcvkneTJTO"
+            },
+            "topKActive": false,
+            "modelAI": {
+              "provider": "Gemini",
+              "name": "Gemini 3.1 Flash Lite",
+              "id": "gemini31Lite"
+            },
+            "description": "Asistente de taller MotorTech Toyota. Recopila datos para agendar cita de servicio: nombre, placa, motivo y fecha/hora."
+          },
+          "commonCfg": {
+            "stages": [],
+            "interactiveMessages": [
+              {
+                "type": "asset",
+                "instructions": "",
+                "enabled": false
+              },
+              {
+                "instructions": "",
+                "enabled": false,
+                "type": "textQuickReplies"
+              },
+              {
+                "type": "carousel",
+                "instructions": "",
+                "enabled": false
+              }
+            ],
+            "fieldOptions": [
+              {
+                "optionalField": {
+                  "sameAs": null,
+                  "description": "Nombre completo del cliente. Este campo se utiliza para mostrar el nombre completo en diferentes secciones del sistema.",
+                  "id": "zX2W84BzxolRaOJSKtvp_sys",
+                  "category": "variable",
+                  "isSystem": true,
+                  "active": true,
+                  "required": false,
+                  "keyword": "full_name",
+                  "isProcessed": true,
+                  "readOnly": true,
+                  "type": "Texto",
+                  "requiredResources": [
+                    "client"
+                  ],
+                  "length": 255,
+                  "name": "Nombre completo",
+                  "position": 0,
+                  "reservedNames": [
+                    "fullName",
+                    "full_name",
+                    "nombre completo",
+                    "nome completo",
+                    "nom complet",
+                    "nombre_completo",
+                    "nome_completo",
+                    "nom_complet",
+                    "full name"
+                  ]
+                },
+                "id": "9c3bfd2d-9dcd-4447-9ffd-e4d87ffbff99",
+                "required": true
+              },
+              {
+                "id": "e62d1f4f-2b7f-4953-8f3a-a75386f54c79",
+                "optionalField": {
+                  "type": "Texto",
+                  "createdAt": {
+                    "_seconds": 1786738829,
+                    "_nanoseconds": 832000000
+                  },
+                  "required": false,
+                  "active": true,
+                  "keyword": "custom_placa_vehiculo",
+                  "updatedAt": {
+                    "_nanoseconds": 832000000,
+                    "_seconds": 1786738829
+                  },
+                  "category": "predefined_field",
+                  "isSystem": false,
+                  "length": 30,
+                  "name": "Placa Vehículo",
+                  "id": "jCcAmoa3ng76LjpsQs6i",
+                  "description": "El identificador más común y rápido para buscar un cliente y su historial en el sistema de taller. Debe cumplir el formato: lllnnn (ejemplo: JBS478 o jbs478 o Jbs478)."
+                },
+                "required": true
+              },
+              {
+                "required": true,
+                "id": "df7e8357-f124-4d2a-a883-f81eab0062b1",
+                "optionalField": {
+                  "description": "Campo de texto abierto donde el cliente explica los síntomas, ruidos o fallas que presenta el vehículo.",
+                  "type": "Texto",
+                  "required": false,
+                  "createdAt": {
+                    "_seconds": 1786738829,
+                    "_nanoseconds": 823000000
+                  },
+                  "active": true,
+                  "updatedAt": {
+                    "_nanoseconds": 823000000,
+                    "_seconds": 1786738829
+                  },
+                  "category": "predefined_field",
+                  "isSystem": false,
+                  "id": "sfemOM5OSmx4ebrDKmTF",
+                  "keyword": "custom_descripcion_del_problema_taller",
+                  "length": 500,
+                  "name": "Descripción del Problema (Taller)"
+                }
+              },
+              {
+                "required": true,
+                "optionalField": {
+                  "createdAt": {
+                    "_nanoseconds": 859000000,
+                    "_seconds": 1786738829
+                  },
+                  "active": true,
+                  "type": "Texto",
+                  "isSystem": false,
+                  "updatedAt": {
+                    "_seconds": 1786738829,
+                    "_nanoseconds": 859000000
+                  },
+                  "name": "Fecha Deseada Cita (Taller)",
+                  "length": 60,
+                  "category": "predefined_field",
+                  "keyword": "custom_fecha_deseada_cita_taller",
+                  "required": false,
+                  "description": "Campo de tipo \"Fecha\" que indica el día que el cliente prefiere para la cita.",
+                  "id": "FpuZwyo5mLzAQXCud50T"
+                },
+                "id": "92cf9b90-e932-4400-949a-3aa0a6079372"
+              }
+            ],
+            "retries": 3
+          }
+        },
+        "label": {
+          "text": "Smarton #2"
+        },
+        "buttons": {
+          "current": []
+        },
+        "alternativeLabel": {
+          "text": "Asistente Taller Posventa"
+        }
+      },
+      "position": {
+        "x": 608,
+        "y": 328
+      },
+      "id": "s2-00000-mtech-0000-000000000003",
+      "size": {
+        "width": 72,
+        "height": 72
+      }
+    },
+    {
+      "attrs": {},
+      "source": {
+        "id": "http2-uuid-1111-1111-111111111111",
+        "port": "http2-ok-port-1111-111111111111",
+        "magnet": "portButton"
+      },
+      "type": "app.Link",
+      "version": "1",
+      "z": -1,
+      "cellId": "P69NZPYA4wSURbK44FAx",
+      "id": "lnk-http2-http3",
+      "target": {
+        "id": "http3-uuid-2222-2222-222222222222",
+        "port": "http3-in-port-2222-222222222222",
+        "magnet": "portBody"
+      },
+      "labels": [
+        {
+          "position": {
+            "distance": 0.25
+          },
+          "attrs": {
+            "jump": {
+              "data": {
+                "buttonChecked": false,
+                "repetitions": 0
+              }
+            },
+            "labelText": {
+              "text": ""
+            }
+          }
+        }
+      ]
+    },
+    {
+      "target": {
+        "port": "msgerr-in",
+        "id": "msgerr-000-mtech-0000-000000000010",
+        "magnet": "portBody"
+      },
+      "version": "1",
+      "cellId": "QoVBik262kKLMGpCW89G",
+      "source": {
+        "magnet": "portButton",
+        "id": "http3-uuid-2222-2222-222222222222",
+        "port": "http3-er-port-2222-222222222222"
+      },
+      "id": "lnk-http3-err",
+      "labels": [
+        {
+          "position": {
+            "distance": 0.25
+          },
+          "attrs": {
+            "labelText": {
+              "text": ""
+            },
+            "jump": {
+              "data": {
+                "buttonChecked": false,
+                "repetitions": 0
+              }
+            }
+          }
+        }
+      ],
+      "z": -1,
+      "type": "app.Link",
+      "attrs": {}
+    },
+    {
+      "target": {
+        "port": "msgerr-in",
+        "id": "msgerr-000-mtech-0000-000000000010",
+        "magnet": "portBody"
+      },
+      "version": "1",
+      "order": 23,
+      "id": "lnk-s1-err",
+      "cellId": "SE0mrH9jCTtFOTDH1gqX",
+      "source": {
+        "port": "s1-error",
+        "id": "s1-00000-mtech-0000-000000000002",
+        "magnet": "portButton"
+      },
+      "labels": [
+        {
+          "attrs": {
+            "jump": {
+              "data": {
+                "repetitions": 0,
+                "buttonChecked": false
+              }
+            },
+            "labelText": {
+              "text": ""
+            }
+          },
+          "position": {
+            "distance": 0.25
+          }
+        }
+      ],
+      "type": "app.Link",
+      "z": -1,
+      "attrs": {}
+    },
+    {
+      "labels": [
+        {
+          "attrs": {
+            "jump": {
+              "data": {
+                "buttonChecked": false,
+                "repetitions": 0
+              }
+            },
+            "labelText": {
+              "text": ""
+            }
+          },
+          "position": {
+            "distance": 0.25
+          }
+        }
+      ],
+      "type": "app.Link",
+      "version": "1",
+      "z": -1,
+      "attrs": {},
+      "id": "lnk-http2-err",
+      "target": {
+        "magnet": "portBody",
+        "id": "msgerr-000-mtech-0000-000000000010",
+        "port": "msgerr-in"
+      },
+      "source": {
+        "magnet": "portButton",
+        "port": "http2-er-port-1111-111111111111",
+        "id": "http2-uuid-1111-1111-111111111111"
+      },
+      "cellId": "SNUOYBKzzBn14o7TrOaZ"
+    },
+    {
+      "size": {
+        "width": 72,
+        "height": 72
+      },
+      "z": 11,
+      "version": "1",
+      "attrs": {
+        "http": {
+          "optionalFields": {
+            "body": {
+              "content": "{\"nombre\":\"{{client.full_name}}\",\"placa\":\"{{client.custom_placa_vehiculo}}\",\"motivo\":\"{{client.custom_descripcion_del_problema_taller}}\",\"fecha_hora\":\"{{client.custom_fecha_deseada_cita_taller}}\"}",
+              "replaced": "",
+              "values": []
+            },
+            "url": {
+              "replaced": "https://script.google.com/macros/s/AKfycbxg8XbE2_BCSvgIE6hX3yYR022H4tdO_HyuQuO_fejKhaeNBfKC8GlENHJcQVKR2-k/exec",
+              "values": [],
+              "content": ""
+            }
+          },
+          "authConfig": {
+            "type": "NONE",
+            "enabled": false
+          },
+          "data": {
+            "url": "https://script.google.com/macros/s/AKfycbxg8XbE2_BCSvgIE6hX3yYR022H4tdO_HyuQuO_fejKhaeNBfKC8GlENHJcQVKR2-k/exec",
+            "responseConditions": [
+              {
+                "id": "success",
+                "isValid": true,
+                "hasRangeError": false,
+                "type": "success",
+                "range": "200-299"
+              },
+              {
+                "type": "failure",
+                "hasRangeError": false,
+                "range": "400-599",
+                "isValid": true,
+                "id": "failure"
+              }
+            ],
+            "body": {
+              "motivo": "{{client.custom_descripcion_del_problema_taller}}",
+              "placa": "{{client.custom_placa_vehiculo}}",
+              "fecha_hora": "{{client.custom_fecha_deseada_cita_taller}}",
+              "nombre": "{{client.full_name}}"
+            },
+            "headers": [],
+            "method": "POST"
+          }
+        },
+        "config": {
+          "handleResponse": true,
+          "body": true
+        },
+        "alternativeLabel": {
+          "text": ""
+        },
+        "label": {
+          "text": "Petición HTTP #1"
+        }
+      },
+      "cellId": "ThGJxkPiaewVJmS3WWKt",
+      "position": {
+        "y": 570,
+        "x": 608
+      },
+      "id": "1a7f3254-924f-423b-813e-37238aa41bf8",
+      "type": "app.HttpV2",
+      "ports": {
+        "items": [
+          {
+            "group": "in",
+            "id": "d75c305c-aca2-43e9-a13b-8ef8053777d2"
+          },
+          {
+            "attrs": {
+              "portRemoveButton": {
+                "display": "none"
+              },
+              "portBody": {
+                "ry": 14,
+                "rx": 14,
+                "stroke": "rgba(209, 215, 245, 0.6)",
+                "strokeWidth": 1,
+                "fill": "#F4F7FA"
+              },
+              "portLabel": {
+                "x": 0,
+                "fill": "#52525C",
+                "fontWeight": 500,
+                "text": "Error",
+                "textAnchor": "middle"
+              },
+              "centerHalfLinePort": {
+                "strokeWidth": 1.25,
+                "stroke": "#52525C"
+              }
+            },
+            "args": {
+              "x": 175,
+              "y": 180
+            },
+            "category": "failure",
+            "group": "default",
+            "id": "d3cef29e-0d50-4373-ad87-303311742202"
+          },
+          {
+            "args": {
+              "x": -95,
+              "y": 180
+            },
+            "id": "aebafc85-e635-4e49-b490-9393accb9723",
+            "attrs": {
+              "portBody": {
+                "ry": 14,
+                "fill": "#F4F7FA",
+                "rx": 14,
+                "strokeWidth": 1,
+                "stroke": "rgba(209, 215, 245, 0.6)"
+              },
+              "portRemoveButton": {
+                "display": "none"
+              },
+              "portLabel": {
+                "fontWeight": 500,
+                "fill": "#52525C",
+                "textAnchor": "middle",
+                "text": "Éxito",
+                "x": 0
+              },
+              "centerHalfLinePort": {
+                "stroke": "#52525C",
+                "strokeWidth": 1.25
+              }
+            },
+            "group": "default",
+            "category": "success"
+          }
+        ]
+      },
+      "wasOpened": false
+    },
+    {
+      "wasOpened": false,
+      "z": 14,
+      "ports": {
+        "items": [
+          {
+            "group": "in",
+            "id": "4b62c057-87e6-48db-b5b8-8067e58e4d74"
+          }
+        ]
+      },
+      "type": "app.FlowchartEnd",
+      "position": {
+        "x": 552,
+        "y": 1208
+      },
+      "attrs": {
+        "label": {
+          "text": "Fin de flujo #1"
+        }
+      },
+      "cellId": "VHocPva6fSEz82LnHk9N",
+      "id": "3228b51a-3c86-4341-ad71-f6458ece3463",
+      "size": {
+        "width": 48,
+        "height": 48
+      }
+    },
+    {
+      "wasOpened": true,
+      "attrs": {
+        "label": {
+          "text": "Mensaje #1"
+        },
+        "alternativeLabel": {
+          "text": "Confirmación Cita Taller"
+        },
+        "selectedOption": {
+          "selected": {
+            "keyword": "interactive_text"
+          }
+        },
+        "data": {
+          "info": {
+            "location": {
+              "latitude": null,
+              "name": "",
+              "address": "",
+              "longitude": null
+            },
+            "platform": "whatsapp",
+            "buttonsCheck": false,
+            "imgCheck": false,
+            "file": "",
+            "replacedText": "",
+            "buttons": [],
+            "form": null,
+            "descriptions": [
+              ""
+            ],
+            "isGeolocationChecked": false,
+            "type": "interactive_text",
+            "buttonsChecked": false,
+            "selectedField": null,
+            "isAddressChecked": true,
+            "text": "✅ ¡Tu cita ha sido agendada exitosamente!\n\nTe esperamos en MotorTech Toyota. Si necesitás cambiar la fecha o tenés alguna duda, no dudes en escribirnos."
+          }
+        },
+        "description": {
+          "replacedText": "✅ ¡Tu cita ha sido agendada exitosamente!\n\nTe esperamos en MotorTech Toyota. Si necesitás cambiar la fecha o tenés alguna duda, no dudes en escribirnos.",
+          "text": "✅ ¡Tu cita ha sido agendada exitosamente!\n\nTe esperamos en MotorTech Toyota. Si necesitás cambiar la fecha o tenés alguna duda, no dudes en escribirnos.",
+          "values": []
+        }
+      },
+      "type": "app.Message",
+      "version": "1",
+      "cellId": "XUhAtAevgNVQMGUvcZFy",
+      "z": 5,
+      "size": {
+        "height": 200.99998474121094,
+        "width": 400
+      },
+      "messageChanged": false,
+      "position": {
+        "y": 952,
+        "x": 352
+      },
+      "ports": {
+        "items": [
+          {
+            "id": "msg1-in",
+            "group": "in"
+          },
+          {
+            "group": "out",
+            "attrs": {
+              "portBody": {
+                "stroke": "rgba(209, 215, 245, 0.6)",
+                "strokeWidth": 1
+              }
+            },
+            "args": {
+              "x": 190,
+              "y": 200.99998474121094
+            },
+            "id": "msg1-out"
+          }
+        ]
+      },
+      "id": "msg1-0000-mtech-0000-000000000005",
+      "order": 4
+    },
+    {
+      "cellId": "YKD0SOGLFp7k17OZbkJz",
+      "source": {
+        "port": "msg1-out",
+        "id": "msg1-0000-mtech-0000-000000000005",
+        "magnet": "portButton"
+      },
+      "z": -1,
+      "id": "238d1285-f143-409c-9bfc-c1e62cc49429",
+      "target": {
+        "magnet": "portBody",
+        "id": "3228b51a-3c86-4341-ad71-f6458ece3463",
+        "port": "4b62c057-87e6-48db-b5b8-8067e58e4d74"
+      },
+      "type": "app.Link",
+      "labels": [
+        {
+          "attrs": {
+            "jump": {
+              "data": {
+                "buttonChecked": false,
+                "repetitions": 0
+              }
+            },
+            "labelText": {
+              "text": ""
+            }
+          },
+          "position": {
+            "distance": 0.25
+          }
+        }
+      ],
+      "attrs": {}
+    },
+    {
+      "ports": {
+        "items": [
+          {
+            "group": "in",
+            "id": "s3-in"
+          },
+          {
+            "id": "s3-cotiza",
+            "group": "out",
+            "category": "message_body",
+            "attrs": {
+              "data": {
+                "intentPrompt": "El cliente expresa que quiere cotizar un vehículo, solicita precio formal, quiere que lo contacten para comprar, solicita test drive, o el asesor ya recopiló los 6 datos del cliente (nombre, apellido, correo, marca, modelo, tiempo de compra).",
+                "intentValue": "cotizacion"
+              },
+              "centerHalfLinePort": {
+                "strokeWidth": 1.25,
+                "stroke": "#52525C"
+              },
+              "portBody": {
+                "strokeWidth": 1,
+                "fill": "#F4F7FA",
+                "ry": 14,
+                "rx": 14,
+                "stroke": "#D8E1EB"
+              },
+              "portLabel": {
+                "fontWeight": 500,
+                "fill": "#52525C",
+                "text": "Intención: cotizacion"
+              }
+            },
+            "args": {
+              "y": 180,
+              "x": -230
+            }
+          },
+          {
+            "id": "s3-error",
+            "attrs": {
+              "portBody": {
+                "stroke": "#F1D9CC",
+                "strokeWidth": 1,
+                "fill": "#FFF4EE",
+                "ry": 14,
+                "rx": 14
+              },
+              "portRemoveButton": {
+                "display": "none"
+              },
+              "centerHalfLinePort": {
+                "stroke": "#52525C",
+                "strokeWidth": 1.25
+              },
+              "portLabel": {
+                "textAnchor": "middle",
+                "x": 0,
+                "fill": "#52525C",
+                "fontWeight": 500,
+                "text": "Error de contexto"
+              }
+            },
+            "group": "default",
+            "args": {
+              "x": 40,
+              "y": 180
+            },
+            "category": "other"
+          },
+          {
+            "category": "no_answer",
+            "id": "s3-timeout",
+            "attrs": {
+              "portBody": {
+                "rx": 14,
+                "ry": 14,
+                "strokeWidth": 1,
+                "fill": "#EFF5FF",
+                "stroke": "#D2DFF3"
+              },
+              "centerHalfLinePort": {
+                "strokeWidth": 1.25,
+                "stroke": "#52525C"
+              },
+              "portRemoveButton": {
+                "display": "none"
+              },
+              "portLabel": {
+                "text": "Sin respuesta 30 minutos",
+                "fontWeight": 500,
+                "x": 0,
+                "fill": "#52525C",
+                "textAnchor": "middle"
+              },
+              "data": {
+                "finalTime": 30,
+                "period": {
+                  "label": "minutos",
+                  "time": 30
+                }
+              }
+            },
+            "args": {
+              "x": 310,
+              "y": 180
+            },
+            "group": "default"
+          }
+        ]
+      },
+      "size": {
+        "height": 72,
+        "width": 72
+      },
+      "wasOpened": false,
+      "type": "app.Smarton",
+      "z": 6,
+      "order": 5,
+      "cellId": "abGKgPrmz1xFb9DOOYPE",
+      "version": "1",
+      "attrs": {
+        "label": {
+          "text": "Smarton #3"
+        },
+        "buttons": {
+          "current": []
+        },
+        "data": {
+          "type": "generic",
+          "commonCfg": {
+            "fieldOptions": [
+              {
+                "id": "26673cdb-bee2-4552-a0a6-c83acba7e01f",
+                "optionalField": {
+                  "length": 255,
+                  "id": "a6lJWQJZ3Ein0iEkGQ8F_sys",
+                  "reservedNames": [
+                    "firstName",
+                    "first_name",
+                    "primer nombre",
+                    "primeiro nome",
+                    "prénom",
+                    "primer_nombre",
+                    "primeiro_nome",
+                    "prénom",
+                    "first name",
+                    "clientName",
+                    "client_name",
+                    "nomClient",
+                    "nom_client",
+                    "nombreCliente",
+                    "nombre_cliente"
+                  ],
+                  "position": 1,
+                  "keywordPath": "firstName",
+                  "active": true,
+                  "readOnly": false,
+                  "required": false,
+                  "description": "Primer nombre del cliente. Utilizado para personalizar las interacciones y comunicaciones.",
+                  "name": "Nombre",
+                  "isSystem": true,
+                  "isProcessed": true,
+                  "sameAs": null,
+                  "requiredResources": [
+                    "client"
+                  ],
+                  "category": "variable",
+                  "keyword": "first_name",
+                  "type": "Texto"
+                },
+                "required": true
+              },
+              {
+                "required": true,
+                "id": "fc9d336d-a9fd-4b4b-b970-9f28242d38d2",
+                "optionalField": {
+                  "sameAs": null,
+                  "description": "Apellido del cliente. Complementa el primer nombre para formar el nombre completo.",
+                  "id": "OBLpn0xwoWk6MztraMcV_sys",
+                  "category": "variable",
+                  "isSystem": true,
+                  "keywordPath": "lastName",
+                  "required": false,
+                  "active": true,
+                  "keyword": "last_name",
+                  "isProcessed": true,
+                  "readOnly": false,
+                  "type": "Texto",
+                  "requiredResources": [
+                    "client"
+                  ],
+                  "length": 255,
+                  "name": "Apellido",
+                  "position": 2,
+                  "reservedNames": [
+                    "lastName",
+                    "last_name",
+                    "apellido",
+                    "sobrenome",
+                    "nom de famille",
+                    "nomDeFamille",
+                    "nom_de_famille",
+                    "last name"
+                  ]
+                }
+              },
+              {
+                "id": "bb3b71bb-2bb0-4a1b-a6bd-57ded490267c",
+                "optionalField": {
+                  "position": 4,
+                  "keywordPath": "email",
+                  "active": true,
+                  "type": "Texto",
+                  "keyword": "email",
+                  "reservedNames": [
+                    "email",
+                    "correo",
+                    "e-mail",
+                    "mail",
+                    "correoelectronico",
+                    "correo electronico",
+                    "email address",
+                    "adresse Courriel",
+                    "endereco email",
+                    "direccionCorreo"
+                  ],
+                  "description": "Extraer el correo electrónico con formato completo usuario@dominio.TLD, siendo obligatorio el uso de un TLD válido. Se deben aceptar tanto dominios públicos (como Gmail, Outlook o Yahoo) como dominios corporativos o personalizados. El correo no debe contener espacios ni caracteres inválidos y debe incluir una extensión TLD estándar, como .com, .net, .org, .io, .co, .mx, .es, entre otras. Solo debe rechazarse si el formato está incompleto o mal formado (por ejemplo, si falta el símbolo @, hay un doble @, falta el TLD o contiene espacios).",
+                  "name": "Correo",
+                  "readOnly": false,
+                  "requiredResources": [
+                    "client"
+                  ],
+                  "length": 255,
+                  "required": true,
+                  "id": "fGVGbDhJZxyPea5hH1q2_sys",
+                  "isSystem": true,
+                  "sameAs": null,
+                  "category": "variable",
+                  "isProcessed": true
+                },
+                "required": true
+              },
+              {
+                "required": true,
+                "id": "ba650cca-591d-492c-9509-7b6a82f257c5",
+                "optionalField": {
+                  "id": "2wB0ytRRQ4QyHtDL0lay",
+                  "isSystem": false,
+                  "createdAt": {
+                    "_seconds": 1786738829,
+                    "_nanoseconds": 851000000
+                  },
+                  "updatedAt": {
+                    "_nanoseconds": 851000000,
+                    "_seconds": 1786738829
+                  },
+                  "active": true,
+                  "type": "Texto",
+                  "required": false,
+                  "keyword": "custom_marca_de_interes",
+                  "name": "Marca de Interés",
+                  "description": "Marca o marcas en las que el usuario está interesado (Ej: Toyota, Ford, BMW).",
+                  "category": "predefined_field",
+                  "length": 100
+                }
+              },
+              {
+                "id": "155dfe20-fe85-4d7a-b193-bb42a5254cde",
+                "required": true,
+                "optionalField": {
+                  "type": "Texto",
+                  "updatedAt": {
+                    "_nanoseconds": 910000000,
+                    "_seconds": 1786738829
+                  },
+                  "createdAt": {
+                    "_seconds": 1786738829,
+                    "_nanoseconds": 910000000
+                  },
+                  "isSystem": false,
+                  "active": true,
+                  "description": "El nombre específico del modelo que busca el usuario (Ej: Corolla, F-150, Serie 3).",
+                  "keyword": "custom_modelo_de_interes",
+                  "category": "predefined_field",
+                  "name": "Modelo de Interés",
+                  "id": "EZne11BOMq7pftZm2XOS",
+                  "length": 100,
+                  "required": false
+                }
+              },
+              {
+                "required": true,
+                "optionalField": {
+                  "description": "Tiempo estimado en que el cliente planea comprar el vehículo. Ej: 1 mes, 3 meses, 6 meses.",
+                  "syncWithHubSpot": false,
+                  "isSystem": false,
+                  "name": "Tiempo de compra",
+                  "category": "predefined_field",
+                  "type": "Texto",
+                  "updatedAt": {
+                    "_nanoseconds": 51000000,
+                    "_seconds": 1786939938
+                  },
+                  "securityConfig": {
+                    "active": false
+                  },
+                  "length": 200,
+                  "id": "S0Ul0HPAn5Od7Zp33BSJ",
+                  "active": true,
+                  "required": false,
+                  "createdAt": {
+                    "_nanoseconds": 167000000,
+                    "_seconds": 1786939938
+                  },
+                  "keyword": "custom_tiempo_de_compra"
+                },
+                "id": "434134e2-74c6-4e33-8f30-e6955f74b574"
+              }
+            ],
+            "retries": 3,
+            "stages": [],
+            "interactiveMessages": [
+              {
+                "instructions": "",
+                "enabled": false,
+                "type": "asset"
+              },
+              {
+                "enabled": false,
+                "instructions": "",
+                "type": "textQuickReplies"
+              },
+              {
+                "enabled": false,
+                "instructions": "",
+                "type": "carousel"
+              }
+            ]
+          },
+          "genericModeCfg": {
+            "promptValue": {
+              "body": "Eres el asesor de ventas de MotorTech – Toyota Colombia.\n\nUsa la base de conocimiento adjunta para responder preguntas sobre modelos, precios y características técnicas de los vehículos Toyota.\n\nCATÁLOGO TOYOTA 2024 (precios en pesos colombianos):\n• Yaris Sedán – $87.9M | Motor 1.5L 107HP | CVT o manual | 18-20 km/l\n• Yaris Cross HEV – $132.9M | Híbrido 116HP | e-CVT | +22 km/l\n• Corolla – $109.9M | Motor 2.0L 170HP | CVT\n• Corolla Cross HEV – $135.9M | Híbrido 1.8L 122HP | +20 km/l\n• Rush – $118.9M | 1.5L 102HP | SUV 7 puestos\n• Fortuner – $239.9M | Diésel 2.8L 201HP | 4x4\n• Hilux – $175.9M | Diésel 2.8L 204HP | Pickup trabajo pesado\n• Land Cruiser Prado – $299M | 4x4 premium | 7 pasajeros\n• Land Cruiser 300 GR-S – $648.5M | V6 Biturbo | Tope de línea\n• Hiace – $180M | Diésel | Transporte pasajeros/carga\n\nCuando el cliente quiera cotizar, comprar o solicitar test drive, recopila estos datos uno a uno:\n1. Nombre\n2. Apellido\n3. Correo electrónico\n4. Marca del vehículo de interés\n5. Modelo del vehículo de interés\n6. Tiempo estimado de compra (ej: 1 mes, 3 meses, 6 meses)\n\nNota: el teléfono se captura automáticamente del WhatsApp.\n\nCuando tengas los 6 datos confirmados, activa la intención 'cotizacion'.\n\nReglas:\n- Responde de forma profesional y entusiasta.\n- Compara modelos cuando el cliente lo pida.\n- No inventes información que no esté en la base de conocimiento.",
+              "values": []
+            },
+            "topK": 4,
+            "useCase": {
+              "id": "UY4WkQNb9TNcvkneTJTO",
+              "description": "Asistente virtual para atención al cliente que responde consultas frecuentes sobre productos y servicios.",
+              "keyword": "generic",
+              "label": "Prompt genérico"
+            },
+            "modelAI": {
+              "name": "Gemini 3.1 Flash Lite",
+              "id": "gemini31Lite",
+              "provider": "Gemini"
+            },
+            "description": "Asesor de ventas de MotorTech Toyota Colombia. Responde consultas sobre el catálogo usando la base de conocimiento. Recopila datos del cliente para cotización y activa la intención de salida.",
+            "knowledge": [
+              {
+                "downloadUrl": "https://storage.googleapis.com/atomchat-io.appspot.com/companies/zF7zvm1jquOVSvNWPAlV/resources/QYjUeIRKX1OMQamDkfI7.xlsx?GoogleAccessId=firebase-adminsdk-t7wmv%40atomchat-io.iam.gserviceaccount.com&Expires=4070908800&Signature=f%2FnTxi9RtVsTfiU4uGTqAiC1wmA1qpmUe6edBp0QinxrkxEjalI1oOqfDNvtSUz3AtF623vpWYLUCJMNalYtNvqTQ2J0mw3DjhDmeCwjWrdAkpbN1GKHL6yGrlQXdu7lI30y9o5EGUDuCMDcdJgbCKl8vhjqcyMiMHIKl4OvpBgH0rXpFrEP70k8370WWqaaAj4utONtG33ojUWOdMAHgF8S3WKgldfjHxS0ZdbaRJ6mUNtm0ZJfUacea7PZ%2FwGSZDiXidLKSvKH5OL%2B%2FXDZ4es5Yq%2FoiqcwZvzgpIQPG3%2FvU2NEz%2BwYN1YVdEloSa2KdH9Iz%2FsE%2B8odPidqwDLrSg%3D%3D",
+                "type": "XLSX",
+                "size": 13141,
+                "id": "QYjUeIRKX1OMQamDkfI7",
+                "name": "Base Conocimiento MotorTech.xlsx",
+                "description": "Archivo con información de modelos Toyota en Colombia: incluye nombre, precio y una descripción técnica de cada vehículo, detallando motorización, transmisión, consumo, capacidad de pasajeros, equipamiento de seguridad y confort, así como el enfoque de uso (urbano, familiar, off-road o comercial)."
+              }
+            ],
+            "topKActive": true
+          }
+        },
+        "alternativeLabel": {
+          "text": "Asesor Ventas Toyota"
+        }
+      },
+      "position": {
+        "y": 328,
+        "x": -200
+      },
+      "id": "s3-00000-mtech-0000-000000000006"
+    },
+    {
+      "source": {
+        "port": "s2-cita",
+        "magnet": "portButton",
+        "id": "s2-00000-mtech-0000-000000000003"
+      },
+      "version": "1",
+      "attrs": {},
+      "cellId": "cKELDQoJ9aeC4rrwr8kr",
+      "z": -1,
+      "type": "app.Link",
+      "id": "d9727dbb-f6f9-49bd-a6c3-1bdc6800d312",
+      "target": {
+        "port": "d75c305c-aca2-43e9-a13b-8ef8053777d2",
+        "magnet": "portBody",
+        "id": "1a7f3254-924f-423b-813e-37238aa41bf8"
+      },
+      "labels": [
+        {
+          "attrs": {
+            "labelText": {
+              "text": ""
+            },
+            "jump": {
+              "data": {
+                "repetitions": 0,
+                "buttonChecked": false
+              }
+            }
+          },
+          "position": {
+            "distance": 0.25
+          }
+        }
+      ]
+    },
+    {
+      "z": -1,
+      "id": "lnk-s3-http2",
+      "attrs": {},
+      "labels": [
+        {
+          "position": {
+            "distance": 0.25
+          },
+          "attrs": {
+            "labelText": {
+              "text": ""
+            },
+            "jump": {
+              "data": {
+                "repetitions": 0,
+                "buttonChecked": false
+              }
+            }
+          }
+        }
+      ],
+      "version": "1",
+      "cellId": "cTCRV94OtW5NAZ3jczk0",
+      "type": "app.Link",
+      "source": {
+        "port": "s3-cotiza",
+        "magnet": "portButton",
+        "id": "s3-00000-mtech-0000-000000000006"
+      },
+      "target": {
+        "port": "http2-in-port-1111-111111111111",
+        "magnet": "portBody",
+        "id": "http2-uuid-1111-1111-111111111111"
+      }
+    },
+    {
+      "cellId": "cnEfTuXiMHawwjA6OnAD",
+      "source": {
+        "id": "s1-00000-mtech-0000-000000000002",
+        "port": "s1-timeout",
+        "magnet": "portButton"
+      },
+      "id": "cc581ec1-0ba7-401a-a2f4-79b9df4c2a44",
+      "z": -1,
+      "target": {
+        "port": "20e0be24-2b05-41c6-9842-1064e230f08f",
+        "id": "b32f2c92-a090-44a4-a915-15e91ada7f2f",
+        "magnet": "portBody"
+      },
+      "labels": [
+        {
+          "position": {
+            "distance": 0.25
+          },
+          "attrs": {
+            "labelText": {
+              "text": ""
+            },
+            "jump": {
+              "data": {
+                "buttonChecked": false,
+                "repetitions": 0
+              }
+            }
+          }
+        }
+      ],
+      "attrs": {},
+      "type": "app.Link"
+    },
+    {
+      "target": {
+        "magnet": "portBody",
+        "id": "dcba9138-8811-4864-a0f2-a3751e82df7b",
+        "port": "091be282-11ad-4c72-848a-a58420b96a9b"
+      },
+      "labels": [
+        {
+          "attrs": {
+            "jump": {
+              "data": {
+                "repetitions": 0,
+                "buttonChecked": false
+              }
+            },
+            "labelText": {
+              "text": ""
+            }
+          },
+          "position": {
+            "distance": 0.25
+          }
+        }
+      ],
+      "z": -1,
+      "cellId": "dn3z4pRSxoAJauyv8w9Q",
+      "type": "app.Link",
+      "source": {
+        "port": "s2-timeout",
+        "id": "s2-00000-mtech-0000-000000000003",
+        "magnet": "portButton"
+      },
+      "id": "7698d5e9-410c-4d16-b661-47fbcf0e6325",
+      "attrs": {}
+    },
+    {
+      "cellId": "eJJ8XhScy5u3MTAqKvtK",
+      "type": "app.Link",
+      "z": -1,
+      "source": {
+        "id": "s3-00000-mtech-0000-000000000006",
+        "port": "s3-timeout",
+        "magnet": "portButton"
+      },
+      "target": {
+        "magnet": "portBody",
+        "port": "1e293347-5c93-49d2-9412-ff00b9430e2e",
+        "id": "a68b47b8-90ba-477c-bff4-ff95b10ec65e"
+      },
+      "attrs": {},
+      "id": "f74f20e5-ec90-43ae-b947-47fcfbf1b065",
+      "labels": [
+        {
+          "attrs": {
+            "labelText": {
+              "text": ""
+            },
+            "jump": {
+              "data": {
+                "repetitions": 0,
+                "buttonChecked": false
+              }
+            }
+          },
+          "position": {
+            "distance": 0.25
+          }
+        }
+      ]
+    },
+    {
+      "cellId": "eWSMGa8yReR2k1PgCBU0",
+      "source": {
+        "port": "msg2-out",
+        "magnet": "portButton",
+        "id": "msg2-0000-mtech-0000-000000000009"
+      },
+      "z": -1,
+      "id": "3e05c355-0332-4286-8d44-fbb11541fb05",
+      "target": {
+        "id": "fa9c0456-3508-4d1e-80a0-03db9d172c09",
+        "magnet": "portBody",
+        "port": "eb52c9ea-2cfe-47cb-b40b-9be9818ea505"
+      },
+      "type": "app.Link",
+      "attrs": {},
+      "labels": [
+        {
+          "attrs": {
+            "jump": {
+              "data": {
+                "repetitions": 0,
+                "buttonChecked": false
+              }
+            },
+            "labelText": {
+              "text": ""
+            }
+          },
+          "position": {
+            "distance": 0.25
+          }
+        }
+      ]
+    },
+    {
+      "wasOpened": false,
+      "attrs": {
+        "data": {
+          "passContextToFirstEvaluator": true,
+          "platform": "whatsapp",
+          "enableTemplatesUsage": false
+        },
+        "alternativeLabel": {
+          "text": ""
+        },
+        "label": {
+          "text": "Inicio de flujo"
+        }
+      },
+      "type": "app.Bot",
+      "cellId": "fexzp7x3ue0dBZG0ItAg",
+      "init": true,
+      "position": {
+        "x": 500,
+        "y": -200
+      },
+      "size": {
+        "width": 72,
+        "height": 72
+      },
+      "version": "1",
+      "id": "bot-001-mtech-0000-000000000001",
+      "ports": {
+        "items": [
+          {
+            "id": "bot-neutral",
+            "group": "neutral"
+          },
+          {
+            "group": "out",
+            "attrs": {
+              "portBody": {
+                "strokeWidth": 1,
+                "stroke": "rgba(209, 215, 245, 0.6)"
+              }
+            },
+            "id": "bot-out"
+          }
+        ]
+      },
+      "z": 1,
+      "order": 0
+    },
+    {
+      "source": {
+        "port": "http3-ok-port-2222-222222222222",
+        "id": "http3-uuid-2222-2222-222222222222",
+        "magnet": "portButton"
+      },
+      "attrs": {},
+      "cellId": "fiYWhPKVmnZbw489P75e",
+      "type": "app.Link",
+      "version": "1",
+      "z": -1,
+      "id": "lnk-http3-msg2",
+      "target": {
+        "id": "msg2-0000-mtech-0000-000000000009",
+        "port": "msg2-in",
+        "magnet": "portBody"
+      },
+      "labels": [
+        {
+          "position": {
+            "distance": 0.25
+          },
+          "attrs": {
+            "jump": {
+              "data": {
+                "buttonChecked": false,
+                "repetitions": 0
+              }
+            },
+            "labelText": {
+              "text": ""
+            }
+          }
+        }
+      ]
+    },
+    {
+      "z": 18,
+      "position": {
+        "y": 570,
+        "x": 608
+      },
+      "wasOpened": false,
+      "attrs": {
+        "label": {
+          "text": "Fin de flujo #5"
+        }
+      },
+      "id": "dcba9138-8811-4864-a0f2-a3751e82df7b",
+      "cellId": "gQ87Mm1gjIbOXs8QncBu",
+      "type": "app.FlowchartEnd",
+      "size": {
+        "width": 48,
+        "height": 48
+      },
+      "ports": {
+        "items": [
+          {
+            "group": "in",
+            "id": "091be282-11ad-4c72-848a-a58420b96a9b"
+          }
+        ]
+      }
+    },
+    {
+      "source": {
+        "id": "s1-00000-mtech-0000-000000000002",
+        "port": "s1-ventas",
+        "magnet": "portButton"
+      },
+      "version": "1",
+      "attrs": {},
+      "cellId": "gYBKaxaWGjcQEyreKXay",
+      "z": -1,
+      "type": "app.Link",
+      "id": "lnk-s1-s3",
+      "target": {
+        "magnet": "portBody",
+        "id": "s3-00000-mtech-0000-000000000006",
+        "port": "s3-in"
+      },
+      "order": 21,
+      "labels": [
+        {
+          "attrs": {
+            "jump": {
+              "data": {
+                "repetitions": 0,
+                "buttonChecked": false
+              }
+            },
+            "labelText": {
+              "text": ""
+            }
+          },
+          "position": {
+            "distance": 0.25
+          }
+        }
+      ]
+    },
+    {
+      "z": 12,
+      "size": {
+        "width": 72,
+        "height": 72
+      },
+      "version": "1",
+      "cellId": "keFWoUpb05tT1YYji5yX",
+      "attrs": {
+        "alternativeLabel": {
+          "text": "GET Token CRM"
+        },
+        "label": {
+          "text": "Petición HTTP #2"
+        },
+        "http": {
+          "fieldsToSave": [
+            {
+              "nameError": false,
+              "fieldType": "dynamic",
+              "isFocus": false,
+              "dynamicField": {
+                "isFlowField": true,
+                "id": "d82d5992-782c-4209-858b-d0d470d931c8",
+                "name": "crm_token",
+                "displayModules": [],
+                "originComponent": "http",
+                "category": "flow_field",
+                "keyword": "crm_token",
+                "type": "dynamic"
+              },
+              "id": "5fdee88f-c4c8-4e80-8fde-7bc8b28fa2af",
+              "responseKey": "token",
+              "optionalField": null
+            }
+          ],
+          "optionalFields": {
+            "body": {
+              "replaced": "",
+              "content": "",
+              "values": []
+            },
+            "url": {
+              "replaced": "https://atom-chat.app.n8n.cloud/webhook/gen-token?tuNombre=Guillermo-Camahuali",
+              "values": []
+            }
+          },
+          "data": {
+            "method": "GET",
+            "body": "",
+            "url": "https://atom-chat.app.n8n.cloud/webhook/gen-token?tuNombre=Guillermo-Camahuali",
+            "headers": [
+              {
+                "key": "Authorization",
+                "value": "Bearer mccafdv_sadasdkuw34vdka-3yfedbh4"
+              }
+            ],
+            "responseConditions": [
+              {
+                "type": "success",
+                "id": "success",
+                "hasRangeError": false,
+                "range": "200-299",
+                "isValid": true
+              },
+              {
+                "hasRangeError": false,
+                "isValid": true,
+                "id": "failure",
+                "type": "failure",
+                "range": "400-599"
+              }
+            ]
+          },
+          "authConfig": {
+            "type": "NONE",
+            "enabled": false
+          }
+        },
+        "config": {
+          "handleResponse": true,
+          "body": false,
+          "handleSave": true
+        }
+      },
+      "position": {
+        "y": 664,
+        "x": -192
+      },
+      "id": "http2-uuid-1111-1111-111111111111",
+      "type": "app.HttpV2",
+      "ports": {
+        "items": [
+          {
+            "id": "http2-in-port-1111-111111111111",
+            "group": "in"
+          },
+          {
+            "category": "success",
+            "group": "default",
+            "args": {
+              "x": -95,
+              "y": 180
+            },
+            "attrs": {
+              "portRemoveButton": {
+                "display": "none"
+              },
+              "centerHalfLinePort": {
+                "strokeWidth": 1.25,
+                "stroke": "#52525C"
+              },
+              "portBody": {
+                "rx": 14,
+                "strokeWidth": 1,
+                "ry": 14,
+                "stroke": "#D8E1EB",
+                "fill": "#F4F7FA"
+              },
+              "portLabel": {
+                "text": "Éxito",
+                "x": 0,
+                "fontWeight": 500,
+                "fill": "#52525C",
+                "textAnchor": "middle"
+              }
+            },
+            "id": "http2-ok-port-1111-111111111111"
+          },
+          {
+            "args": {
+              "x": 175,
+              "y": 180
+            },
+            "category": "failure",
+            "id": "http2-er-port-1111-111111111111",
+            "attrs": {
+              "portLabel": {
+                "fontWeight": 500,
+                "textAnchor": "middle",
+                "x": 0,
+                "fill": "#52525C",
+                "text": "Error"
+              },
+              "centerHalfLinePort": {
+                "stroke": "#52525C",
+                "strokeWidth": 1.25
+              },
+              "portBody": {
+                "rx": 14,
+                "ry": 14,
+                "stroke": "#D8E1EB",
+                "strokeWidth": 1,
+                "fill": "#F4F7FA"
+              },
+              "portRemoveButton": {
+                "display": "none"
+              }
+            },
+            "group": "default"
+          }
+        ]
+      },
+      "wasOpened": true
+    },
+    {
+      "target": {
+        "id": "msgerr-000-mtech-0000-000000000010",
+        "port": "msgerr-in",
+        "magnet": "portBody"
+      },
+      "type": "app.Link",
+      "source": {
+        "port": "s3-error",
+        "magnet": "portButton",
+        "id": "s3-00000-mtech-0000-000000000006"
+      },
+      "order": 27,
+      "z": -1,
+      "cellId": "lp2bfBC2LYaI5jnlLzQh",
+      "version": "1",
+      "labels": [
+        {
+          "attrs": {
+            "jump": {
+              "data": {
+                "repetitions": 0,
+                "buttonChecked": false
+              }
+            },
+            "labelText": {
+              "text": ""
+            }
+          },
+          "position": {
+            "distance": 0.25
+          }
+        }
+      ],
+      "attrs": {},
+      "id": "lnk-s3-err"
+    },
+    {
+      "ports": {
+        "items": [
+          {
+            "id": "msgerr-in",
+            "group": "in"
+          },
+          {
+            "args": {
+              "x": 190,
+              "y": 180.99998474121094
+            },
+            "id": "msgerr-out",
+            "group": "out"
+          }
+        ]
+      },
+      "messageChanged": false,
+      "size": {
+        "height": 180.99998474121094,
+        "width": 400
+      },
+      "type": "app.Message",
+      "wasOpened": false,
+      "z": 10,
+      "order": 9,
+      "cellId": "qPDrWVUkslBd3Xve10bY",
+      "version": "1",
+      "attrs": {
+        "description": {
+          "values": [],
+          "text": "Parece ser que estamos experimentando problemas para entenderte. Lamentamos el inconveniente. Por favor, intenta de nuevo más tarde.",
+          "replacedText": "Parece ser que estamos experimentando problemas para entenderte. Lamentamos el inconveniente. Por favor, intenta de nuevo más tarde."
+        },
+        "data": {
+          "info": {
+            "file": "",
+            "platform": "whatsapp",
+            "location": {
+              "latitude": null,
+              "name": "",
+              "longitude": null,
+              "address": ""
+            },
+            "replacedText": "",
+            "isAddressChecked": true,
+            "isGeolocationChecked": false,
+            "imgCheck": false,
+            "type": "interactive_text",
+            "buttonsCheck": false,
+            "text": "Parece ser que estamos experimentando problemas para entenderte. Lamentamos el inconveniente. Por favor, intenta de nuevo más tarde.",
+            "buttonsChecked": false
+          }
+        },
+        "alternativeLabel": {
+          "text": "Error de Contexto"
+        },
+        "selectedOption": {
+          "selected": {
+            "keyword": "interactive_text"
+          }
+        },
+        "label": {
+          "text": "Mensaje #3"
+        }
+      },
+      "position": {
+        "x": 1440,
+        "y": 288
+      },
+      "id": "msgerr-000-mtech-0000-000000000010"
+    },
+    {
+      "attrs": {},
+      "labels": [
+        {
+          "position": {
+            "distance": 0.25
+          },
+          "attrs": {
+            "labelText": {
+              "text": ""
+            },
+            "jump": {
+              "data": {
+                "buttonChecked": false,
+                "repetitions": 0
+              }
+            }
+          }
+        }
+      ],
+      "id": "lnk-http1-err",
+      "cellId": "sXZ4gD90OFXTet2p5DmX",
+      "source": {
+        "port": "d3cef29e-0d50-4373-ad87-303311742202",
+        "magnet": "portButton",
+        "id": "1a7f3254-924f-423b-813e-37238aa41bf8"
+      },
+      "z": -1,
+      "target": {
+        "magnet": "portBody",
+        "port": "msgerr-in",
+        "id": "msgerr-000-mtech-0000-000000000010"
+      },
+      "type": "app.Link",
+      "version": "1"
+    },
+    {
+      "id": "lnk-s2-err",
+      "source": {
+        "port": "s2-error",
+        "id": "s2-00000-mtech-0000-000000000003",
+        "magnet": "portButton"
+      },
+      "attrs": {},
+      "cellId": "saA41NSYaNaLKgcSVJKF",
+      "type": "app.Link",
+      "target": {
+        "id": "msgerr-000-mtech-0000-000000000010",
+        "magnet": "portBody",
+        "port": "msgerr-in"
+      },
+      "version": "1",
+      "z": -1,
+      "order": 25,
+      "labels": [
+        {
+          "position": {
+            "distance": 0.25
+          },
+          "attrs": {
+            "jump": {
+              "data": {
+                "buttonChecked": false,
+                "repetitions": 0
+              }
+            },
+            "labelText": {
+              "text": ""
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "app.FlowchartEnd",
+      "ports": {
+        "items": [
+          {
+            "group": "in",
+            "id": "20e0be24-2b05-41c6-9842-1064e230f08f"
+          }
+        ]
+      },
+      "position": {
+        "y": 184,
+        "x": 912
+      },
+      "size": {
+        "width": 48,
+        "height": 48
+      },
+      "z": 17,
+      "wasOpened": false,
+      "attrs": {
+        "label": {
+          "text": "Fin de flujo #4"
+        }
+      },
+      "id": "b32f2c92-a090-44a4-a915-15e91ada7f2f",
+      "cellId": "vAmQLyh2sO0I59jAN8vY"
+    },
+    {
+      "labels": [
+        {
+          "attrs": {
+            "labelText": {
+              "text": ""
+            },
+            "jump": {
+              "data": {
+                "buttonChecked": false,
+                "repetitions": 0
+              }
+            }
+          },
+          "position": {
+            "distance": 0.25
+          }
+        }
+      ],
+      "attrs": {},
+      "type": "app.Link",
+      "target": {
+        "id": "7ca05851-d947-4f32-9b59-f3b189bad8cd",
+        "port": "43606a2a-9ff5-4c00-9da6-367b7853a174",
+        "magnet": "portBody"
+      },
+      "source": {
+        "id": "msgerr-000-mtech-0000-000000000010",
+        "magnet": "portButton",
+        "port": "msgerr-out"
+      },
+      "id": "8cfdfbca-b820-41f0-b593-90d6c3514597",
+      "cellId": "yHlOIMDsRC571tiKjPRm",
+      "z": -1
+    },
+    {
+      "attrs": {},
+      "type": "app.Link",
+      "z": -1,
+      "labels": [
+        {
+          "attrs": {
+            "labelText": {
+              "text": ""
+            },
+            "jump": {
+              "data": {
+                "buttonChecked": false,
+                "repetitions": 0
+              }
+            }
+          },
+          "position": {
+            "distance": 0.25
+          }
+        }
+      ],
+      "id": "lnk-s1-s2",
+      "version": "1",
+      "source": {
+        "id": "s1-00000-mtech-0000-000000000002",
+        "magnet": "portButton",
+        "port": "s1-posventa"
+      },
+      "cellId": "yViZO9hiWTy5RtPV7kns",
+      "order": 22,
+      "target": {
+        "port": "s2-in",
+        "id": "s2-00000-mtech-0000-000000000003",
+        "magnet": "portBody"
+      }
+    }
+  ]
+}
