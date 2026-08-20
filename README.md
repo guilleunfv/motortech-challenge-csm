@@ -158,14 +158,16 @@ Inicio de flujo (WhatsApp)
 
 ## Imágenes de Evidencia
 
-| Archivo | Descripción |
-|---------|-------------|
-| `imagenes/01_clasificador_ventas.png` | Clasificador detecta intención de ventas |
-| `imagenes/02_posventa_recopilacion.png` | Asistente taller recopila datos |
-| `imagenes/03_posventa_confirmacion.png` | Cita agendada + HTTP #1 con éxito |
-| `imagenes/04_canvas_flujo_completo.png` | Vista del canvas completo en ATOM |
+### Camino A — Ventas
+![Clasificador detecta intención de ventas](imagenes/01_clasificador_ventas.png)
 
-> ⚠️ Copiar las capturas de pantalla a la carpeta `imagenes/` antes de subir.
+### Camino B — Posventa
+![Asistente taller recopila datos](imagenes/02_posventa_recopilacion.png)
+
+![Cita agendada + HTTP con éxito](imagenes/03_posventa_confirmacion.png)
+
+### Canvas completo
+![Vista del canvas completo en ATOM](imagenes/04_canvas_flujo_completo.png)
 
 ---
 
